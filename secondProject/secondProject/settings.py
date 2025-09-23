@@ -119,5 +119,12 @@ STATIC_URL = 'static/'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
+# Optional: if you want a folder at the project root
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
+
+# Optional: if you want Django to collect static files for production
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
