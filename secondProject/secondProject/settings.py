@@ -55,6 +55,7 @@ ROOT_URLCONF = 'secondProject.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [BASE_DIR / "templates"],
         'DIRS': [],
         'APP_DIRS': True,
         'DIRS': [BASE_DIR / "templates"],
@@ -118,15 +119,15 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-# Default primary key field type
-# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
-# Optional: if you want a folder at the project root
+import os
+
 STATICFILES_DIRS = [
-    BASE_DIR / "static",
+    os.path.join(BASE_DIR, "static"),  # points to the 'static' folder in the project root
 ]
 
-# Optional: if you want Django to collect static files for production
-STATIC_ROOT = BASE_DIR / "staticfiles"
+# Default primary key field type
+# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
+
 
 # Optional: if you want a folder at the project root
 STATICFILES_DIRS = [
